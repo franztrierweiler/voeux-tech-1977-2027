@@ -19,8 +19,8 @@
 </head>
 <body>
   <form>
-    <label for="code">Code à 6 chiffres</label>
-    <input id="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required autofocus>
+    <label for="code">Graine pour AES-256-GCM</label>
+    <input id="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" title="6 chiffres" autocomplete="off" required autofocus>
     <button>Valider</button>
     <p role="status"></p>
   </form>
@@ -46,7 +46,7 @@
           page = await new Response(new Blob([clair]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
         } catch (erreur) {
           bouton.disabled = false;
-          etat.textContent = erreur.message === 'navigateur' ? 'Navigateur trop ancien : mettez-le à jour.' : erreur.name === 'OperationError' ? 'Code incorrect.' : 'Lecture impossible : rechargez la page.';
+          etat.textContent = erreur.message === 'navigateur' ? 'Navigateur trop ancien : mettez-le à jour.' : erreur.name === 'OperationError' ? 'Graine incorrecte.' : 'Lecture impossible : rechargez la page.';
           champ.select();
           return;
         }
